@@ -137,7 +137,7 @@ document.getElementById('suivant').onclick=()=>{stop();fixerAnnee(annee+1)};
 document.getElementById('lecture').onclick=()=>{
  if(boucle){stop();return};if(annee>=2025)annee=1900;maj();
  document.getElementById('lecture').textContent='Ⅱ Pause';
- boucle=setInterval(()=>{if(annee>=2025){stop();return}fixerAnnee(annee+1)},250);
+ boucle=setInterval(()=>{if(annee>=2025){stop();return}fixerAnnee(annee+1);if(annee>=2025)stop()},200);
 };
 // Attend que Plotly ait initialisé l'élément du graphique.
 if(carte && carte.data) maj(); else setTimeout(maj,150);
